@@ -1,7 +1,11 @@
-import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  server: {
+    // Forward /api calls to the .NET API, so no CORS setup is needed
+    proxy: { '/api': 'http://localhost:5132' },
+  },
 })
