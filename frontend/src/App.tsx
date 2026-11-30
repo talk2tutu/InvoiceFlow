@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router'
 import DashboardPage from './pages/DashboardPage.tsx'
+import CustomersPage from './pages/CustomersPage.tsx'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `block rounded-lg px-3 py-2 text-sm font-medium ${
@@ -21,7 +22,7 @@ export default function App() {
       <main className="flex-1 p-8">
         <Routes>
           <Route path="/" element={<DashboardPage />} />
-          <Route path="/customers" element={<p className="text-slate-500">Customers page coming next</p>} />
+          <Route path="/customers" element={<CustomersPage />} />
           <Route path="/invoices" element={<p className="text-slate-500">Invoices page coming next</p>} />
         </Routes>
       </main>
