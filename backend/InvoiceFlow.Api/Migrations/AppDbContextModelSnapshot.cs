@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130041426_InitialCreate";
+    public override string LastMigrationId => "20261130052126_AddReminders";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -174,6 +174,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Payments");
             });
 
+        modelBuilder.Entity("InvoiceFlow.Api.Models.Reminder", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<int>("InvoiceId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Message")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("SentAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("InvoiceId");
+
+                b.ToTable("Reminders");
+            });
+
         modelBuilder.Entity("InvoiceFlow.Api.Models.Invoice", b =>
             {
                 b.HasOne("InvoiceFlow.Api.Models.Customer", "Customer")
@@ -200,6 +225,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("InvoiceFlow.Api.Models.Invoice", "Invoice")
                     .WithMany("Payments")
+                    .HasForeignKey("InvoiceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Invoice");
+            });
+
+        modelBuilder.Entity("InvoiceFlow.Api.Models.Reminder", b =>
+            {
+                b.HasOne("InvoiceFlow.Api.Models.Invoice", "Invoice")
+                    .WithMany()
                     .HasForeignKey("InvoiceId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();

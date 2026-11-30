@@ -10,6 +10,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<InvoiceLineItem> InvoiceLineItems => Set<InvoiceLineItem>();
     public DbSet<Payment> Payments => Set<Payment>();
 
+    public DbSet<Reminder> Reminders => Set<Reminder>();
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
         // All money values stored with 2 decimal places
