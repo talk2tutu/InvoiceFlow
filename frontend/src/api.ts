@@ -49,3 +49,20 @@ export async function sendJson<T>(url: string, method: 'POST' | 'PUT', body?: un
 
 const nzd = new Intl.NumberFormat('en-NZ', { style: 'currency', currency: 'NZD' })
 export const formatNzd = (amount: number) => nzd.format(amount)
+export type InvoiceStatus = 'Draft' | 'Sent' | 'PartiallyPaid' | 'Paid' | 'Overdue' | 'Void'
+
+export type InvoiceSummary = {
+  id: number
+  invoiceNumber: string
+  customerId: number
+  customerName: string
+  issueDate: string
+  dueDate: string
+  status: InvoiceStatus
+  total: number
+  amountPaid: number
+  balance: number
+}
+
+// Today's date as yyyy-mm-dd in the user's local time
+export const todayIso = () => new Date().toLocaleDateString('en-CA')
